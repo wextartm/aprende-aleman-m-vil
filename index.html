@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aprende Alemán Básico | Deutsch Lernen</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #1a1a18;
+      --white: #f9f7f2;
+      --gold: #c8a84b;
+      --gold-light: #f0d98a;
+      --gold-dark: #8c6e2a;
+      --red: #b03a2e;
+      --dark-gray: #2e2e2c;
+      --mid-gray: #5c5c58;
+      --light-gray: #e8e5de;
+      --card-bg: #ffffff;
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body: 'DM Sans', system-ui, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--white);
+      color: var(--black);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--black);
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+    }
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      color: var(--gold);
+      letter-spacing: 0.04em;
+      text-decoration: none;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: #ccc;
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--black);
+      color: var(--white);
+      padding: 6rem 2rem 5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 40px,
+        rgba(200,168,75,0.04) 40px,
+        rgba(200,168,75,0.04) 41px
+      );
+    }
+    .hero-flag {
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      margin-bottom: 2rem;
+    }
+    .flag-stripe {
+      width: 100px;
+      height: 10px;
+      border-radius: 2px;
+    }
+    .flag-black { background: #222; border: 1px solid #555; }
+    .flag-red   { background: #c0392b; }
+    .flag-gold  { background: var(--gold); }
+    .hero-eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 7vw, 5rem);
+      font-weight: 900;
+      line-height: 1.05;
+      margin-bottom: 1.25rem;
+      position: relative;
+    }
+    .hero h1 span { color: var(--gold); }
+    .hero-sub {
+      font-size: 1.125rem;
+      color: #aaa;
+      max-width: 560px;
+      margin: 0 auto 2.5rem;
+    }
+    .hero-cta {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--black);
+      padding: 0.875rem 2.5rem;
+      border-radius: 4px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .hero-cta:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+    /* ── WRAPPER ── */
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* ── SECTION ── */
+    section {
+      padding: 5rem 0;
+    }
+    section:nth-child(even) {
+      background: var(--light-gray);
+    }
+    .section-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 4vw, 2.25rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 1.25rem;
+      color: var(--black);
+    }
+    .section-intro {
+      color: var(--mid-gray);
+      font-size: 1rem;
+      max-width: 680px;
+      margin-bottom: 2.5rem;
+    }
+
+    /* ── INTRO CARD ── */
+    .intro-card {
+      background: var(--card-bg);
+      border: 1px solid var(--light-gray);
+      border-left: 5px solid var(--gold);
+      padding: 2rem 2.25rem;
+      border-radius: 6px;
+      margin-bottom: 2rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .intro-card p { margin-bottom: 0.75rem; }
+    .intro-card p:last-child { margin-bottom: 0; }
+
+    .reason-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    .reason-item {
+      background: var(--card-bg);
+      border: 1px solid var(--light-gray);
+      border-radius: 6px;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+    .reason-icon {
+      font-size: 1.4rem;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+    .reason-title { font-weight: 600; font-size: 0.9rem; margin-bottom: 0.25rem; }
+    .reason-desc { font-size: 0.85rem; color: var(--mid-gray); }
+
+    /* ── VOCAB TABLE ── */
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+    }
+    .vocab-card {
+      background: var(--black);
+      color: var(--white);
+      border-radius: 8px;
+      padding: 1.1rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .vocab-de {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+    .vocab-arrow { color: var(--mid-gray); font-size: 0.9rem; }
+    .vocab-es { font-size: 0.875rem; color: #ccc; }
+
+    /* ── FRASE CARD ── */
+    .phrase-list { list-style: none; }
+    .phrase-item {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--light-gray);
+      align-items: start;
+    }
+    .phrase-item:last-child { border-bottom: none; }
+    .phrase-de {
+      font-weight: 600;
+      color: var(--black);
+    }
+    .phrase-de em {
+      display: block;
+      font-family: var(--font-body);
+      font-style: italic;
+      font-size: 0.8rem;
+      font-weight: 400;
+      color: var(--mid-gray);
+      margin-top: 0.2rem;
+    }
+    .phrase-es { color: var(--mid-gray); font-size: 0.9rem; }
+    .phrase-box {
+      background: var(--card-bg);
+      border: 1px solid var(--light-gray);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .phrase-header {
+      background: var(--black);
+      padding: 0.75rem 1.25rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .phrase-col {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--gold);
+    }
+
+    /* ── GRAMÁTICA ── */
+    .grammar-section {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+    .grammar-card {
+      background: var(--card-bg);
+      border: 1px solid var(--light-gray);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .grammar-card-header {
+      background: var(--dark-gray);
+      color: var(--gold);
+      padding: 0.75rem 1.25rem;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.05em;
+    }
+    .grammar-card-body { padding: 1.25rem; }
+    .grammar-card-body p { font-size: 0.9rem; color: var(--mid-gray); margin-bottom: 0.75rem; }
+    .grammar-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+    .grammar-table th {
+      background: var(--light-gray);
+      padding: 0.4rem 0.6rem;
+      text-align: left;
+      font-weight: 600;
+      font-size: 0.75rem;
+      color: var(--mid-gray);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .grammar-table td {
+      padding: 0.45rem 0.6rem;
+      border-bottom: 1px solid var(--light-gray);
+    }
+    .grammar-table td:first-child { font-weight: 500; color: var(--black); }
+    .grammar-table td:last-child { color: var(--mid-gray); font-style: italic; }
+
+    /* ── NÚMEROS ── */
+    .numbers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      gap: 0.5rem;
+    }
+    .number-card {
+      border: 1px solid var(--light-gray);
+      background: var(--card-bg);
+      border-radius: 6px;
+      padding: 0.75rem;
+      text-align: center;
+    }
+    .number-num { font-size: 1.5rem; font-weight: 700; color: var(--gold-dark); font-family: var(--font-display); }
+    .number-de { font-weight: 600; font-size: 0.85rem; }
+    .number-es { font-size: 0.75rem; color: var(--mid-gray); }
+
+    /* ── TIP BOXES ── */
+    .tip-box {
+      background: #fef9ed;
+      border: 1px solid #e8c96a;
+      border-left: 4px solid var(--gold);
+      border-radius: 6px;
+      padding: 1.25rem 1.5rem;
+      margin: 2rem 0;
+      font-size: 0.9rem;
+    }
+    .tip-box strong { color: var(--gold-dark); }
+
+    /* ── CONCLUSION ── */
+    .conclusion-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    .step-card {
+      background: var(--card-bg);
+      border: 1px solid var(--light-gray);
+      border-radius: 8px;
+      padding: 1.5rem 1.25rem;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .step-num {
+      width: 40px;
+      height: 40px;
+      background: var(--gold);
+      color: var(--black);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1rem;
+      margin: 0 auto 0.75rem;
+    }
+    .step-title { font-weight: 600; margin-bottom: 0.4rem; font-size: 0.9rem; }
+    .step-desc { font-size: 0.8rem; color: var(--mid-gray); }
+
+    /* ── IMAGE SECTION ── */
+    .img-block {
+      border-radius: 10px;
+      overflow: hidden;
+      margin: 2rem 0;
+      position: relative;
+    }
+    .img-block img { width: 100%; display: block; max-height: 360px; object-fit: cover; }
+    .img-caption {
+      background: var(--black);
+      color: #aaa;
+      font-size: 0.8rem;
+      padding: 0.6rem 1.25rem;
+      font-style: italic;
+    }
+
+    /* ── RECURSOS ── */
+    .resources-list { list-style: none; }
+    .resource-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.9rem 0;
+      border-bottom: 1px solid var(--light-gray);
+    }
+    .resource-item:last-child { border-bottom: none; }
+    .resource-dot {
+      width: 8px; height: 8px;
+      background: var(--gold);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .resource-item a {
+      font-weight: 500;
+      color: var(--black);
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+    .resource-item a:hover { color: var(--gold-dark); text-decoration: underline; }
+    .resource-note { font-size: 0.8rem; color: var(--mid-gray); margin-left: auto; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--black);
+      color: #666;
+      padding: 3rem 2rem;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+    footer .footer-logo {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+    }
+    footer p { margin-bottom: 0.3rem; }
+    footer a { color: var(--gold); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    .footer-divider {
+      height: 1px;
+      background: #2e2e2c;
+      margin: 1.5rem auto;
+      max-width: 200px;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      .phrase-item { grid-template-columns: 1fr; }
+      .phrase-header { grid-template-columns: 1fr; }
+      .phrase-col:last-child { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVEGACIÓN -->
+  <nav>
+    <a class="nav-logo" href="#">🇩🇪 Deutsch</a>
+    <ul class="nav-links">
+      <li><a href="#introduccion">Introducción</a></li>
+      <li><a href="#vocabulario">Vocabulario</a></li>
+      <li><a href="#frases">Frases</a></li>
+      <li><a href="#gramatica">Gramática</a></li>
+      <li><a href="#numeros">Números</a></li>
+      <li><a href="#conclusion">Conclusión</a></li>
+    </ul>
+  </nav>
+
+  <!-- HÉROE -->
+  <div class="hero">
+    <div class="hero-flag">
+      <div class="flag-stripe flag-black"></div>
+      <div class="flag-stripe flag-red"></div>
+      <div class="flag-stripe flag-gold"></div>
+    </div>
+    <p class="hero-eyebrow">Guía para principiantes</p>
+    <h1>Aprende <span>Alemán</span><br/>desde cero</h1>
+    <p class="hero-sub">Vocabulario esencial, frases cotidianas y gramática básica para que comiences tu camino con el idioma de Goethe.</p>
+    <a class="hero-cta" href="#introduccion">Comenzar ahora</a>
+  </div>
+
+
+  <!-- INTRODUCCIÓN -->
+  <section id="introduccion">
+    <div class="container">
+      <p class="section-label">Lección 01</p>
+      <h2 class="section-title">¿Por qué aprender alemán?</h2>
+      <p class="section-intro">El alemán es el idioma más hablado de Europa central y una de las lenguas más influyentes en ciencia, filosofía y tecnología. Dominar sus bases abre puertas extraordinarias.</p>
+
+      <div class="intro-card">
+        <p>El <strong>alemán</strong> (Deutsch) es hablado por más de <strong>130 millones de personas</strong> en el mundo como lengua materna, principalmente en Alemania, Austria y Suiza. Es también el idioma oficial de varios organismos de la Unión Europea.</p>
+        <p>A diferencia de lo que muchos creen, el alemán tiene una lógica muy consistente. Una vez que comprendes su estructura, puedes construir palabras y frases nuevas de manera predecible. Es un idioma de <strong>reglas claras</strong>, no de excepciones caóticas.</p>
+        <p>Esta guía te introducirá al vocabulario fundamental, las frases más usadas del día a día, y los conceptos gramaticales clave que necesitas para comenzar a comunicarte en alemán.</p>
+      </div>
+
+      <ul class="reason-list">
+        <li class="reason-item">
+          <span class="reason-icon">💼</span>
+          <div>
+            <div class="reason-title">Oportunidades laborales</div>
+            <div class="reason-desc">Alemania tiene una de las economías más fuertes del mundo y alta demanda de profesionales bilingües.</div>
+          </div>
+        </li>
+        <li class="reason-item">
+          <span class="reason-icon">🎓</span>
+          <div>
+            <div class="reason-title">Educación de calidad</div>
+            <div class="reason-desc">Muchas universidades alemanas ofrecen programas de posgrado gratuitos o muy accesibles.</div>
+          </div>
+        </li>
+        <li class="reason-item">
+          <span class="reason-icon">🧠</span>
+          <div>
+            <div class="reason-title">Activa tu cerebro</div>
+            <div class="reason-desc">Aprender un idioma nuevo mejora la memoria, la concentración y las habilidades cognitivas.</div>
+          </div>
+        </li>
+        <li class="reason-item">
+          <span class="reason-icon">🌍</span>
+          <div>
+            <div class="reason-title">Cultura y viajes</div>
+            <div class="reason-desc">Accede a la filosofía, la música y la historia de una civilización milenaria en su idioma original.</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+
+  <!-- VOCABULARIO -->
+  <section id="vocabulario">
+    <div class="container">
+      <p class="section-label">Lección 02</p>
+      <h2 class="section-title">Vocabulario esencial</h2>
+      <p class="section-intro">Estas son las palabras más frecuentes del alemán cotidiano. Memoriza unas pocas al día y las tendrás integradas en una semana.</p>
+
+      <h3 style="font-size:1rem; font-weight:600; margin-bottom:1rem; color:var(--mid-gray); text-transform:uppercase; letter-spacing:0.1em;">Saludos y cortesía</h3>
+      <div class="vocab-grid">
+        <div class="vocab-card"><span class="vocab-de">Hallo</span><span class="vocab-arrow">→</span><span class="vocab-es">Hola</span></div>
+        <div class="vocab-card"><span class="vocab-de">Guten Morgen</span><span class="vocab-arrow">→</span><span class="vocab-es">Buenos días</span></div>
+        <div class="vocab-card"><span class="vocab-de">Guten Abend</span><span class="vocab-arrow">→</span><span class="vocab-es">Buenas noches</span></div>
+        <div class="vocab-card"><span class="vocab-de">Auf Wiedersehen</span><span class="vocab-arrow">→</span><span class="vocab-es">Adiós</span></div>
+        <div class="vocab-card"><span class="vocab-de">Danke</span><span class="vocab-arrow">→</span><span class="vocab-es">Gracias</span></div>
+        <div class="vocab-card"><span class="vocab-de">Bitte</span><span class="vocab-arrow">→</span><span class="vocab-es">Por favor / De nada</span></div>
+        <div class="vocab-card"><span class="vocab-de">Entschuldigung</span><span class="vocab-arrow">→</span><span class="vocab-es">Perdón / Disculpa</span></div>
+        <div class="vocab-card"><span class="vocab-de">Ja / Nein</span><span class="vocab-arrow">→</span><span class="vocab-es">Sí / No</span></div>
+      </div>
+
+      <h3 style="font-size:1rem; font-weight:600; margin:2rem 0 1rem; color:var(--mid-gray); text-transform:uppercase; letter-spacing:0.1em;">Palabras cotidianas</h3>
+      <div class="vocab-grid">
+        <div class="vocab-card"><span class="vocab-de">das Wasser</span><span class="vocab-arrow">→</span><span class="vocab-es">el agua</span></div>
+        <div class="vocab-card"><span class="vocab-de">das Essen</span><span class="vocab-arrow">→</span><span class="vocab-es">la comida</span></div>
+        <div class="vocab-card"><span class="vocab-de">das Haus</span><span class="vocab-arrow">→</span><span class="vocab-es">la casa</span></div>
+        <div class="vocab-card"><span class="vocab-de">die Stadt</span><span class="vocab-arrow">→</span><span class="vocab-es">la ciudad</span></div>
+        <div class="vocab-card"><span class="vocab-de">der Mensch</span><span class="vocab-arrow">→</span><span class="vocab-es">la persona</span></div>
+        <div class="vocab-card"><span class="vocab-de">die Zeit</span><span class="vocab-arrow">→</span><span class="vocab-es">el tiempo</span></div>
+        <div class="vocab-card"><span class="vocab-de">das Geld</span><span class="vocab-arrow">→</span><span class="vocab-es">el dinero</span></div>
+        <div class="vocab-card"><span class="vocab-de">die Arbeit</span><span class="vocab-arrow">→</span><span class="vocab-es">el trabajo</span></div>
+      </div>
+
+      <div class="tip-box">
+        <strong>💡 Consejo clave:</strong> En alemán, todos los sustantivos se escriben con mayúscula inicial. Además, cada sustantivo tiene un género: <em>der</em> (masculino), <em>die</em> (femenino) o <em>das</em> (neutro). ¡Aprende siempre el artículo junto con la palabra!
+      </div>
+    </div>
+  </section>
+
+
+  <!-- FRASES -->
+  <section id="frases">
+    <div class="container">
+      <p class="section-label">Lección 03</p>
+      <h2 class="section-title">Frases para el día a día</h2>
+      <p class="section-intro">Con estas frases podrás desenvolverte en situaciones básicas: presentarte, pedir información, comprar o simplemente conversar.</p>
+
+      <div class="img-block">
+        <img src="https://images.unsplash.com/photo-1467269204594-9661b134dd2b?w=900&q=80" alt="Calle de una ciudad alemana con arquitectura tradicional" />
+        <div class="img-caption">Rothenburg ob der Tauber, una de las ciudades medievales más emblemáticas de Alemania.</div>
+      </div>
+
+      <div class="phrase-box">
+        <div class="phrase-header">
+          <span class="phrase-col">Alemán</span>
+          <span class="phrase-col">Español</span>
+        </div>
+        <ul class="phrase-list">
+          <li class="phrase-item">
+            <div class="phrase-de">Wie heißt du? <em>/ Wie heißen Sie?</em></div>
+            <div class="phrase-es">¿Cómo te llamas? / ¿Cómo se llama usted?</div>
+          </li>
+          <li class="phrase-item">
+            <div class="phrase-de">Ich heiße…</div>
+            <div class="phrase-es">Me llamo…</div>
+          </li>
+          <li class="phrase-item">
+            <div class="phrase-de">Woher kommst du?</div>
+            <div class="phrase-es">¿De dónde eres?</div>
+          </li>
+          <li class="phrase-item">
+            <div class="phrase-de">Ich komme aus Spanien.</div>
+            <div class="phrase-es">Soy de España. (Adapta tu país)</div>
+          </li>
+          <li class="phrase-item">
+            <div class="phrase-de">Wie geht es dir?</div>
+            <div class="phrase-es">¿Cómo estás?</div>
+          </li>
+          <li class="phrase-item">
+            <div class="phrase-de">Mir geht es gut, danke.</div>
+            <div class="phrase-es">Estoy bien, gracias.</div>
+          </li>
+          <li class="phrase-item">
+            <div class="phrase-de">Ich verstehe nicht.</div>
+            <div class="phrase-es">No entiendo.</div>
+          </li>
+          <li class="phrase-item">
+            <div class="phrase-de">Können Sie langsamer sprechen?</div>
+            <div class="phrase-es">¿Puede hablar más despacio?</div>
+          </li>
+          <li class="phrase-item">
+            <div class="phrase-de">Wo ist die Toilette?</div>
+            <div class="phrase-es">¿Dónde está el baño?</div>
+          </li>
+          <li class="phrase-item">
+            <div class="phrase-de">Was kostet das?</div>
+            <div class="phrase-es">¿Cuánto cuesta esto?</div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- GRAMÁTICA -->
+  <section id="gramatica">
+    <div class="container">
+      <p class="section-label">Lección 04</p>
+      <h2 class="section-title">Gramática básica</h2>
+      <p class="section-intro">No necesitas dominar toda la gramática para empezar. Estos tres pilares te permitirán construir oraciones sencillas de inmediato.</p>
+
+      <div class="grammar-section">
+
+        <div class="grammar-card">
+          <div class="grammar-card-header">Los pronombres personales</div>
+          <div class="grammar-card-body">
+            <p>Son la base para conjugar cualquier verbo. Apréndetelos de memoria.</p>
+            <table class="grammar-table">
+              <tr><th>Alemán</th><th>Español</th></tr>
+              <tr><td>ich</td><td>yo</td></tr>
+              <tr><td>du</td><td>tú</td></tr>
+              <tr><td>er / sie / es</td><td>él / ella / ello</td></tr>
+              <tr><td>wir</td><td>nosotros</td></tr>
+              <tr><td>ihr</td><td>vosotros</td></tr>
+              <tr><td>sie / Sie</td><td>ellos / usted</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="grammar-card">
+          <div class="grammar-card-header">El verbo "sein" (ser / estar)</div>
+          <div class="grammar-card-body">
+            <p>Es el verbo más importante del alemán. Úsalo para describir, identificar y ubicar.</p>
+            <table class="grammar-table">
+              <tr><th>Pronombre</th><th>Forma</th></tr>
+              <tr><td>ich</td><td>bin</td></tr>
+              <tr><td>du</td><td>bist</td></tr>
+              <tr><td>er/sie/es</td><td>ist</td></tr>
+              <tr><td>wir</td><td>sind</td></tr>
+              <tr><td>ihr</td><td>seid</td></tr>
+              <tr><td>sie/Sie</td><td>sind</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="grammar-card">
+          <div class="grammar-card-header">Los artículos definidos</div>
+          <div class="grammar-card-body">
+            <p>El alemán tiene tres géneros gramaticales. El artículo cambia según el género del sustantivo.</p>
+            <table class="grammar-table">
+              <tr><th>Género</th><th>Artículo</th></tr>
+              <tr><td>Masculino</td><td>der Mann (el hombre)</td></tr>
+              <tr><td>Femenino</td><td>die Frau (la mujer)</td></tr>
+              <tr><td>Neutro</td><td>das Kind (el niño)</td></tr>
+              <tr><td>Plural</td><td>die Kinder (los niños)</td></tr>
+            </table>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="tip-box">
+        <strong>🔤 Pronunciación especial:</strong> El alemán tiene letras únicas: <em>ä</em> (como "e" abierta), <em>ö</em> (como "eu" francesa), <em>ü</em> (como "u" con labios de "o"), y <em>ß</em> (doble "s" suave). No te preocupes, con práctica salen solos.
+      </div>
+    </div>
+  </section>
+
+
+  <!-- NÚMEROS -->
+  <section id="numeros">
+    <div class="container">
+      <p class="section-label">Lección 05</p>
+      <h2 class="section-title">Los números del 1 al 20</h2>
+      <p class="section-intro">Los números son indispensables para compras, horarios y conversaciones básicas. Con el 1 al 20 puedes construir todos los demás.</p>
+
+      <div class="numbers-grid">
+        <div class="number-card"><div class="number-num">1</div><div class="number-de">ein(s)</div><div class="number-es">uno</div></div>
+        <div class="number-card"><div class="number-num">2</div><div class="number-de">zwei</div><div class="number-es">dos</div></div>
+        <div class="number-card"><div class="number-num">3</div><div class="number-de">drei</div><div class="number-es">tres</div></div>
+        <div class="number-card"><div class="number-num">4</div><div class="number-de">vier</div><div class="number-es">cuatro</div></div>
+        <div class="number-card"><div class="number-num">5</div><div class="number-de">fünf</div><div class="number-es">cinco</div></div>
+        <div class="number-card"><div class="number-num">6</div><div class="number-de">sechs</div><div class="number-es">seis</div></div>
+        <div class="number-card"><div class="number-num">7</div><div class="number-de">sieben</div><div class="number-es">siete</div></div>
+        <div class="number-card"><div class="number-num">8</div><div class="number-de">acht</div><div class="number-es">ocho</div></div>
+        <div class="number-card"><div class="number-num">9</div><div class="number-de">neun</div><div class="number-es">nueve</div></div>
+        <div class="number-card"><div class="number-num">10</div><div class="number-de">zehn</div><div class="number-es">diez</div></div>
+        <div class="number-card"><div class="number-num">11</div><div class="number-de">elf</div><div class="number-es">once</div></div>
+        <div class="number-card"><div class="number-num">12</div><div class="number-de">zwölf</div><div class="number-es">doce</div></div>
+        <div class="number-card"><div class="number-num">13</div><div class="number-de">dreizehn</div><div class="number-es">trece</div></div>
+        <div class="number-card"><div class="number-num">14</div><div class="number-de">vierzehn</div><div class="number-es">catorce</div></div>
+        <div class="number-card"><div class="number-num">15</div><div class="number-de">fünfzehn</div><div class="number-es">quince</div></div>
+        <div class="number-card"><div class="number-num">16</div><div class="number-de">sechzehn</div><div class="number-es">dieciséis</div></div>
+        <div class="number-card"><div class="number-num">17</div><div class="number-de">siebzehn</div><div class="number-es">diecisiete</div></div>
+        <div class="number-card"><div class="number-num">18</div><div class="number-de">achtzehn</div><div class="number-es">dieciocho</div></div>
+        <div class="number-card"><div class="number-num">19</div><div class="number-de">neunzehn</div><div class="number-es">diecinueve</div></div>
+        <div class="number-card"><div class="number-num">20</div><div class="number-de">zwanzig</div><div class="number-es">veinte</div></div>
+      </div>
+
+      <div class="tip-box" style="margin-top:1.5rem;">
+        <strong>🔢 Para seguir contando:</strong> A partir del 21, el alemán combina las decenas con las unidades usando <em>und</em>: 21 = <em>einundzwanzig</em> (literalmente "uno-y-veinte"). Una vez que sabes del 1 al 10 y las decenas (zwanzig, dreißig, vierzig...), ¡puedes decir cualquier número!
+      </div>
+    </div>
+  </section>
+
+
+  <!-- RECURSOS -->
+  <section>
+    <div class="container">
+      <p class="section-label">Para seguir</p>
+      <h2 class="section-title">Recursos recomendados</h2>
+      <p class="section-intro">Estas herramientas gratuitas te ayudarán a practicar todos los días y avanzar de manera consistente.</p>
+
+      <ul class="resources-list">
+        <li class="resource-item">
+          <span class="resource-dot"></span>
+          <a href="https://www.duolingo.com/course/de/es/Learn-German" target="_blank" rel="noopener">Duolingo — Curso de alemán</a>
+          <span class="resource-note">Gratuito · App y web</span>
+        </li>
+        <li class="resource-item">
+          <span class="resource-dot"></span>
+          <a href="https://www.goethe.de/en/spr/ueb.html" target="_blank" rel="noopener">Goethe Institut — Ejercicios oficiales</a>
+          <span class="resource-note">Gratuito · Todos los niveles</span>
+        </li>
+        <li class="resource-item">
+          <span class="resource-dot"></span>
+          <a href="https://www.dw.com/en/learn-german/s-2469" target="_blank" rel="noopener">Deutsche Welle — Alemán para principiantes</a>
+          <span class="resource-note">Gratuito · Audio y video</span>
+        </li>
+        <li class="resource-item">
+          <span class="resource-dot"></span>
+          <a href="https://www.anki.com" target="_blank" rel="noopener">Anki — Flashcards con repetición espaciada</a>
+          <span class="resource-note">Gratuito · Vocabulario</span>
+        </li>
+        <li class="resource-item">
+          <span class="resource-dot"></span>
+          <a href="https://www.youtube.com/@EasyGerman" target="_blank" rel="noopener">Easy German — YouTube</a>
+          <span class="resource-note">Gratuito · Alemán con subtítulos</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+
+  <!-- CONCLUSIÓN -->
+  <section id="conclusion">
+    <div class="container">
+      <p class="section-label">Cierre</p>
+      <h2 class="section-title">¿Y ahora qué?</h2>
+      <p class="section-intro">Aprender un idioma es un viaje, no una carrera. La constancia diaria —aunque sean 15 minutos— es más poderosa que las maratones esporádicas. Aquí tu plan para los próximos 30 días:</p>
+
+      <div class="conclusion-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <div class="step-title">Semana 1</div>
+          <div class="step-desc">Memoriza los saludos y los números del 1 al 10. Practica en voz alta cada mañana.</div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <div class="step-title">Semana 2</div>
+          <div class="step-desc">Aprende 5 palabras nuevas al día con Anki. Repasa los artículos der / die / das.</div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <div class="step-title">Semana 3</div>
+          <div class="step-desc">Practica las frases cotidianas en espejo. Ve un video de Easy German con subtítulos.</div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">4</div>
+          <div class="step-title">Semana 4</div>
+          <div class="step-desc">Presenta en alemán: di tu nombre, origen y cómo estás. ¡Grábate y compara!</div>
+        </div>
+      </div>
+
+      <div class="intro-card" style="margin-top:2.5rem; border-left-color: var(--red);">
+        <p><strong>Recuerda:</strong> cometer errores es parte del proceso. Ningún nativo alemán espera perfección de alguien que está aprendiendo; lo que valoran es el <em>esfuerzo</em> por comunicarse en su idioma.</p>
+        <p>Con las bases de esta guía, ya tienes todo lo que necesitas para comenzar. ¡Viel Erfolg! — ¡Mucho éxito!</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">🇩🇪 Deutsch Básico</div>
+    <p>Una guía introductoria para hispanohablantes</p>
+    <div class="footer-divider"></div>
+    <p>Contenido educativo de libre uso · Recursos externos en <a href="https://www.goethe.de" target="_blank">Goethe Institut</a> y <a href="https://www.dw.com" target="_blank">Deutsche Welle</a></p>
+    <p style="margin-top:0.5rem; font-size:0.75rem; color:#444;">© 2025 · Hecho con ❤️ para aprendices de alemán</p>
+  </footer>
+
+</body>
+</html>
